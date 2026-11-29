@@ -294,8 +294,13 @@ footer{padding-block:64px 44px;text-align:center}
   <div class="wrap">
     <h1 aria-label="We handle your senior parents’ doctor appointments, insurance paperwork, tech troubles, travel plans and entire to-do list, happily and proudly."><span aria-hidden="true">We handle your senior parents’ <span class="nw"><span class="rot" id="rot"><span class="on">doctor appointments</span><span>insurance paperwork</span><span>tech troubles</span><span>travel plans</span><span>entire to-do list</span></span>,</span> happily and proudly.</span></h1>
     <div class="copy"><p>Whatever Mom &amp; Dad need, we take care of the dreadful admin. That way, you have peace of mind &amp; your parents spend time on what they enjoy.</p></div>
-    <div class="center"><a class="btn btn-solid js-join" href="https://buy.stripe.com/fZu9AU9LUdcSdZa1ZbfQI00"><span class="lbl">Join founding pilot</span><span class="price"><span class="dot" aria-hidden="true">·</span> <s>$250</s>&nbsp;$100/mo</span></a></div>
-    <p class="offer">10 spots left · Pause/cancel anytime</p>
+    <div class="center">
+      <form class="js-waitlist" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; max-width: 560px">
+        <label for="heroEmail" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Email address</label>
+        <input id="heroEmail" type="email" name="email" required autocomplete="email" placeholder="Your email" style="flex: 1 1 260px; min-width: 0; height: 61px; padding: 0 20px; border-radius: 6.5px; border: 1.5px solid #EAE3D9; background: #fff; color: var(--heading); font-family: var(--sans); font-size: 16px; font-weight: 400">
+        <button type="submit" class="btn btn-solid" style="flex: 0 0 auto; min-width: 0; border: 0; cursor: pointer">Join waitlist</button>
+      </form>
+    </div>
   </div>
 </header>
 
@@ -478,10 +483,26 @@ footer{padding-block:64px 44px;text-align:center}
   </div>
 </footer>
 
+<script src="https://tally.so/widgets/embed.js" async></script>
 <script>
 /* ===== Fill these in ===== */
+var TALLY_FORM_ID = "QoVxyY";                                      // Tally waitlist form
 var JOIN_URL = "https://buy.stripe.com/fZu9AU9LUdcSdZa1ZbfQI00";              // Stripe Payment Link or sign-up form, e.g. https://buy.stripe.com/...
 if (JOIN_URL) document.querySelectorAll('.js-join').forEach(function(a){ a.href = JOIN_URL; });
+
+/* Waitlist: hero email opens the Tally form in a popup, email pre-filled */
+(function(){
+  document.querySelectorAll('.js-waitlist').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = (form.querySelector('input[type=email]') || {}).value || '';
+      var opts = { layout: 'modal', width: 600, hiddenFields: { email: email }, autoClose: 4000,
+        onSubmit: function(){ form.outerHTML = '<p class="offer" style="font-size:15px">Thanks! You’re on the list. We’ll be in touch soon.</p>'; } };
+      if (window.Tally) Tally.openPopup(TALLY_FORM_ID, opts);
+      else window.location.href = 'https://tally.so/r/' + TALLY_FORM_ID + '?email=' + encodeURIComponent(email);
+    });
+  });
+})();
 
 /* Rotating task in the headline: five examples, then the whole to-do list */
 (function(){
